@@ -1,7 +1,16 @@
 # API base URL: 	https://finance.izettle.com/v2
 #Authorisation URL: https://oauth.zettle.com/authorize
 #Token URL: 	https://oauth.zettle.com/token
+from dotenv import load_dotenv
+import os
+import requests
 
+url = "https://finance.izettle.com/v2/purchases"
+
+load_dotenv()
+token = os.getenv("token") #env
+
+response =requests.get(url, auth=(token))
 
 import http.client
 
